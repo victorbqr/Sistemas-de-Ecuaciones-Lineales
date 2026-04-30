@@ -38,7 +38,7 @@ header::before{
 /* ── NAV ─────────────────────────────────── */
 nav{display:flex;background:var(--surf);border-bottom:1px solid var(--border);
   padding:0 2rem;overflow-x:auto;gap:.25rem;
-  -ms-overflow-style:none;scrollbar-width:none;} /* Oculta scrollbar en nav */
+  -ms-overflow-style:none;scrollbar-width:none;} 
 nav::-webkit-scrollbar{display:none;}
 .tab{padding:.9rem 1.3rem;background:none;border:none;color:var(--dim);
   font-family:'DM Sans',sans-serif;font-size:.875rem;cursor:pointer;
@@ -99,14 +99,33 @@ p{line-height:1.7;color:var(--dim)}
 .b-amber{background:rgba(240,168,64,.1);color:var(--amber);border:1px solid rgba(240,168,64,.3)}
 .b-red{background:rgba(240,112,112,.1);color:var(--rose);border:1px solid rgba(240,112,112,.3)}
 
-/* ── MATRIX EDITOR (RESPONSIVO, COMPACTO Y ESTÉTICO) ─── */
+/* ── SELECTOR DE TAMAÑO ────────────────────── */
+.size-select {
+  background: rgba(20, 26, 34, 0.8);
+  border: 1px solid var(--border);
+  color: var(--amber);
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.size-select:hover { border-color: rgba(255,255,255,0.2); background: var(--surf2); }
+.size-select:focus { border-color: var(--amber); }
+
+/* ── MATRIX EDITOR (RESPONSIVO Y DINÁMICO) ─── */
 .matrix-editor-container {
   display: flex; align-items: flex-start; justify-content: center;
   gap: 0.6rem; margin-bottom: 1.5rem; padding: 0.5rem 0; width: 100%;
+  overflow-x: auto;
 }
 .matrix-block { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+
 .matrix-headers {
-  display: grid; grid-template-columns: repeat(3, 55px); gap: 0.5rem;
+  display: grid; gap: 0.5rem;
   text-align: center; font-family: 'Fira Code', monospace; font-size: 0.8rem; font-weight: 500;
   margin-left: 2.3rem; /* Compensa el ancho de las etiquetas laterales */
 }
@@ -117,7 +136,7 @@ p{line-height:1.7;color:var(--dim)}
 .matrix-row-labels { display: flex; flex-direction: column; gap: 0.5rem; text-align: right; }
 .matrix-row-lbl {
   height: 34px; display: flex; align-items: center; justify-content: flex-end;
-  color: var(--dim); font-size: 0.7rem; font-family: 'Fira Code', monospace;
+  color: var(--dim); font-size: 0.7rem; font-family: 'Fira Code', monospace; white-space: nowrap;
 }
 
 /* Estilo de los "Corchetes" Matemáticos */
@@ -138,7 +157,7 @@ p{line-height:1.7;color:var(--dim)}
 
 .b-bracket { background: rgba(240,112,112,0.03); }
 
-.matrix-row { display: grid; grid-template-columns: repeat(3, 55px); gap: 0.5rem; }
+.matrix-row { display: grid; gap: 0.5rem; }
 .b-bracket .matrix-row { grid-template-columns: 60px; }
 
 /* Estilo de los inputs */
@@ -155,6 +174,9 @@ p{line-height:1.7;color:var(--dim)}
 .mi-c0:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(78,205,196,0.2); }
 .mi-c1:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(240,168,64,0.2); }
 .mi-c2:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(240,112,112,0.2); }
+.mi-c3:focus { border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167,139,250,0.2); }
+.mi-c4:focus { border-color: #56d364; box-shadow: 0 0 0 3px rgba(86,211,100,0.2); }
+.mi-c5:focus { border-color: #f0a840; box-shadow: 0 0 0 3px rgba(240,168,64,0.2); }
 
 /* Input interactivo de B */
 .mi-b {
@@ -177,6 +199,8 @@ input[type=number] { -moz-appearance: textfield; }
   font-size:.88rem;cursor:pointer;transition:opacity .2s;flex:1;min-width:140px;}
 .btn:hover{opacity:.85}
 .btn-reset{background:transparent;color:var(--teal);border:1px solid var(--teal);}
+.btn-sm{background:transparent; border:1px solid var(--teal); color:var(--teal); padding:0.3rem 0.8rem; border-radius:4px; font-size:0.75rem; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all 0.2s; white-space:nowrap;}
+.btn-sm:hover{background:rgba(78,205,196,0.1); border-color:var(--teal); color:var(--teal);}
 
 /* ── SLIDER ─────────────────────────────────── */
 .slider-grp{display:flex;align-items:center;gap:.8rem;margin:.5rem 0;flex-wrap:wrap;}
@@ -208,6 +232,20 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
 .plt{width:100%;border-radius:8px;overflow:hidden;}
 .plt-400{height:420px}.plt-320{height:320px}.plt-280{height:280px}
 
+/* ── MODAL ITERACIONES ─────────────────────── */
+.modal-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
+.modal-overlay.active { display:flex; }
+.modal-content { background:var(--surf); border:1px solid var(--border); border-radius:10px; width:90%; max-width:800px; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 15px 35px rgba(0,0,0,0.6); }
+.modal-header { padding:1.2rem 1.5rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:var(--surf2); border-radius:10px 10px 0 0; }
+.modal-title { font-family:'Playfair Display',serif; color:var(--amber); font-size:1.2rem; }
+.modal-close { background:none; border:none; color:var(--dim); font-size:1.8rem; cursor:pointer; line-height:1; }
+.modal-close:hover { color:var(--text); }
+.modal-body { padding:0; overflow-y:auto; font-family:'Fira Code',monospace; font-size:0.85rem; }
+.iter-table { width:100%; border-collapse:collapse; text-align:right; }
+.iter-table th { position:sticky; top:0; background:var(--surf2); padding:0.8rem; color:var(--dim); border-bottom:1px solid var(--border); z-index:1; font-weight:500; font-size:0.75rem; }
+.iter-table td { padding:0.6rem 0.8rem; border-bottom:1px solid rgba(37,46,62,0.4); color:var(--text); }
+.iter-table tr:hover { background:rgba(255,255,255,0.03); }
+
 /* ── INTRO ─────────────────────────────────── */
 .intro-species{
   background:linear-gradient(135deg,var(--surf),var(--surf2));
@@ -233,9 +271,6 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
   nav{padding:0 1rem;}
 }
 @media(max-width:480px){
-  .matrix-editor-container { justify-content: flex-start; gap: 0.3rem; }
-  .matrix-headers, .matrix-row { grid-template-columns: repeat(3, 40px); gap: 0.4rem; }
-  .matrix-headers-b, .b-bracket .matrix-row { grid-template-columns: 45px; }
   .matrix-bracket { padding: 0.4rem; gap: 0.4rem; }
   .mi, .vars-item { height: 30px; font-size: 0.75rem; }
   .matrix-row-lbl { height: 30px; font-size: 0.65rem; }
@@ -244,6 +279,7 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
   .big-bird{font-size:4rem;right:-.5rem;opacity:0.05;}
   .btn-group{flex-direction:column;}
   .btn{width:100%;}
+  .iter-table td, .iter-table th { padding: 0.4rem; font-size: 0.7rem; }
 }
 </style>
 </head>
@@ -265,11 +301,11 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
   </svg>
   <div class="hd-text">
     <h1>Homeostasis Aviar Andina</h1>
-    <p>Modelado Numérico · Sistemas Lineales · UMSA · Métodos Numéricos 2026 · VICTOR BERNARDO QUISPE ROJAS</p>
+    <p>Modelado Numérico · Sistemas Lineales · UMSA · Métodos Numéricos 2026</p>
   </div>
   <div class="hd-badges">
     <span class="hd-badge">LU · Jacobi · GS · SOR · PCG</span>
-    <span class="hd-badge">n = 3 variables</span>
+    <span class="hd-badge">Soporta n=3 a n=6</span>
   </div>
 </header>
 
@@ -289,7 +325,7 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
     <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--amber);margin-bottom:.8rem">
       Saltator rufiventris — El Pepitero Colorado
     </h2>
-    <p>El <strong>Pepitero Colorado</strong> (<em>Saltator rufiventris</em>) es un ave endémica de los altos Andes, habitando los gélidos bosques de queñua (<em>Polylepis</em>) en Bolivia a más de 3,500 msnm. Para resistir las heladas nocturnas y la hipoxia, debe mantener una <strong>homeostasis energética estricta</strong>, equilibrando la ingesta de macronutrientes desde tres tipos de fuentes alimenticias. Modelamos este balance como un sistema lineal <strong>Ax = b</strong>.</p>
+    <p>El <strong>Pepitero Colorado</strong> (<em>Saltator rufiventris</em>) es un ave endémica de los altos Andes, habitando los gélidos bosques de queñua (<em>Polylepis</em>) en Bolivia a más de 3,500 msnm. Para resistir las heladas nocturnas y la hipoxia, debe mantener una <strong>homeostasis energética estricta</strong>, equilibrando la ingesta de macronutrientes desde varias fuentes alimenticias. Modelamos este balance como un sistema lineal <strong>Ax = b</strong>.</p>
   </div>
 
   <div class="g2">
@@ -307,20 +343,24 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
         <strong style="color:var(--rose)">x₃ — Frutos / Bayas</strong> (g/día)<br>
         Fuente primaria de carbohidratos para energía metabólica de mantenimiento. Dominante en fila 3.
       </div>
+      <div class="info" style="border-color: #a78bfa;">
+        <strong style="color:#a78bfa">Variables Adicionales (n > 3)</strong><br>
+        Al expandir la matriz se agregan suplementos nutricionales y micronutrientes (M1, M2...) simulando una dieta andina más compleja.
+      </div>
     </div>
     <div class="card">
       <div class="card-title">⚖️ Ecuaciones de Balance (Ax = b)</div>
       <div class="info"><strong>Ecuación 1 — Balance Proteico</strong><br>
-        a₁₁·x₁ + a₁₂·x₂ + a₁₃·x₃ = b₁<br>
-        Los coeficientes a₁ⱼ representan el contenido proteico (g/g) de cada fuente j. El término b₁ es el requerimiento proteico diario (g).
+        a₁₁·x₁ + a₁₂·x₂ + ... = b₁<br>
+        Los coeficientes a₁ⱼ representan el contenido proteico (g/g). El término b₁ es el requerimiento diario.
       </div>
       <div class="info"><strong>Ecuación 2 — Balance Lipídico</strong><br>
-        a₂₁·x₁ + a₂₂·x₂ + a₂₃·x₃ = b₂<br>
-        Los a₂ⱼ son el contenido lipídico. b₂ es la demanda de lípidos para reservas.
+        a₂₁·x₁ + a₂₂·x₂ + ... = b₂<br>
+        Los a₂ⱼ son el contenido lipídico. b₂ es la demanda para termorregulación.
       </div>
       <div class="info"><strong>Ecuación 3 — Balance de Carbohidratos</strong><br>
-        a₃₁·x₁ + a₃₂·x₂ + a₃₃·x₃ = b₃<br>
-        Los a₃ⱼ son el contenido de carbohidratos. b₃ es la energía metabólica basal.
+        a₃₁·x₁ + a₃₂·x₂ + ... = b₃<br>
+        Los a₃ⱼ son el contenido de carbohidratos para energía metabólica basal.
       </div>
     </div>
   </div>
@@ -329,17 +369,14 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
     <div class="card">
       <div class="card-title"><span style="color:var(--green)">●</span> Caso I — Sistema Ideal</div>
       <p>Condición de <strong>reposo</strong>. Cada fuente tiene perfil nutricional claramente diferenciado. Matriz bien condicionada (κ ≈ 1.25). <strong>Todos los métodos convergen</strong> rápidamente.</p>
-      <br><p style="font-family:'Fira Code',monospace;font-size:.8rem;color:var(--green)">x* = [2, 3, 1] g/día</p>
     </div>
     <div class="card">
       <div class="card-title"><span style="color:var(--amber)">●</span> Caso II — Estrés Térmico (Ola de Frío)</div>
       <p><strong>Frente frío andino</strong> (Surazo/Nevada). La demanda metabólica basal aumenta drásticamente para generar calor corporal. Coeficientes de gran magnitud (80–120).</p>
-      <br><p style="font-family:'Fira Code',monospace;font-size:.8rem;color:var(--amber)">x* = [4, 7, 3] g/día</p>
     </div>
     <div class="card">
       <div class="card-title"><span style="color:var(--rose)">●</span> Caso III — Mal Condicionado</div>
-      <p>Dos <strong>especies de larvas de queñua casi idénticas</strong> (mismo orden de lepidópteros). Sus perfiles nutricionales son casi iguales → <strong>hiperplanos casi paralelos</strong> → Jacobi y GS divergen.</p>
-      <br><p style="font-family:'Fira Code',monospace;font-size:.8rem;color:var(--rose)">x* = [1, 1, 1] g/día</p>
+      <p>Dos <strong>especies de larvas de queñua casi idénticas</strong> (mismo orden). Sus perfiles nutricionales son casi iguales → <strong>hiperplanos casi paralelos</strong> → Jacobi y GS divergen.</p>
     </div>
   </div>
 
@@ -347,22 +384,22 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
     <div class="card-title">🔢 Métodos Implementados</div>
     <div class="g3" style="margin-top:.5rem">
       <div class="info"><strong style="color:var(--lu)">Factorización LU</strong> — Directo<br>
-        Descomposición PA=LU con pivoteo parcial. Resolución en dos pasos: Ly=Pb, Ux=y. Exacto en 1 paso, sin iteraciones.
+        Descomposición PA=LU con pivoteo parcial. Resolución en dos pasos: Ly=Pb, Ux=y. Exacto en 1 paso.
       </div>
       <div class="info"><strong style="color:var(--jac)">Jacobi</strong> — Iterativo<br>
-        x_i^(k+1) = (b_i − Σ_{j≠i} a_{ij}·x_j^(k)) / a_{ii}. Converge si A es diagonalmente dominante.
+        Converge garantizado si la matriz A es estrictamente diagonalmente dominante.
       </div>
       <div class="info"><strong style="color:var(--gs)">Gauss-Seidel</strong> — Iterativo<br>
-        Igual que Jacobi pero usa x_j^(k+1) inmediatamente para j&lt;i. Converge ~2× más rápido que Jacobi.
+        Aprovecha la actualización inmediata de las incógnitas. Converge ~2× más rápido que Jacobi.
       </div>
       <div class="info"><strong style="color:var(--sor)">SOR (ω)</strong> — Iterativo<br>
-        x_i^(k+1) = (1−ω)·x_i^(k) + ω·x_i^{GS}. ω∈(0,2). Converge para A SDP por teorema Ostrowski-Reich.
+        Relajación sucesiva con parámetro de peso ω∈(0,2). Acelera drásticamente la convergencia.
       </div>
       <div class="info"><strong style="color:var(--pcg)">Grad. Conj. Prec.</strong> — Avanzado<br>
-        Minimiza f(x)=½xᵀAx−bᵀx. Precondicionador: M=diag(A)⁻¹. Robusto para matrices SPD mal condicionadas. Basado en Suñagua (2020).
+        Minimiza el funcional energético. Usa M=diag(A)⁻¹ como precondicionador para mayor robustez.
       </div>
       <div class="info"><strong style="color:var(--violet)">Número de Condición κ(A)</strong><br>
-        κ = λ_max/λ_min. Estimado por iteración de potencias. κ pequeño → bien condicionado. κ≫1 → convergencia lenta o nula.
+        Calculado por iteración de potencias. Un κ muy grande (≫10³) delata sistemas inestables.
       </div>
     </div>
   </div>
@@ -376,10 +413,10 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
     <div class="card">
       <div class="card-title">📋 Sistema — Caso Ideal</div>
       <p style="margin-bottom:.8rem;font-size:.85rem">Ave en reposo. Fuentes alimenticias con perfiles nutricionales diferenciados (matriz diagonalmente dominante).</p>
-      <div id="sys-ideal" class="eq-box"></div>
+      <div id="sys-ideal" class="eq-box" style="overflow-x:auto;"></div>
       <div class="cond-box">
         <div><div class="cond-lbl">κ(A) — Nro. de Condición</div><div class="cond-num" id="cond-ideal">—</div></div>
-        <div><div class="cond-lbl">Solución Exacta x* (LU)</div><div class="sol-row" id="sol-ideal" style="margin-top:.3rem"></div></div>
+        <div style="flex:1"><div class="cond-lbl">Solución Exacta x* (LU)</div><div class="sol-row" id="sol-ideal" style="margin-top:.3rem"></div></div>
       </div>
     </div>
 
@@ -388,13 +425,13 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
       <div id="editor-ideal"></div>
       <div class="btn-group">
         <button class="btn" onclick="runAll('ideal')">▶ Ejecutar Algoritmos</button>
-        <button class="btn btn-reset" onclick="resetScenario('ideal')">↺ Restaurar</button>
+        <button class="btn btn-reset" onclick="resetScenario('ideal')">↺ Restaurar a 3x3</button>
       </div>
     </div>
   </div>
   
   <div class="card">
-    <div class="card-title">🔷 Visualización 3D — Intersección de Planos (cada ecuación = 1 plano)</div>
+    <div class="card-title">🔷 Visualización 3D — Intersección de Planos (n=3)</div>
     <div id="plt3d-ideal" class="plt plt-400"></div>
   </div>
 
@@ -423,11 +460,11 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
   <div class="g2">
     <div class="card">
       <div class="card-title">📋 Sistema — Caso Estrés</div>
-      <p style="margin-bottom:.8rem;font-size:.85rem">Ante una caída extrema de temperatura, el ave aumenta su consumo ×8 para generar calor. Magnitud de coeficientes muy alta. El sistema mantiene dominancia diagonal.</p>
-      <div id="sys-stress" class="eq-box"></div>
+      <p style="margin-bottom:.8rem;font-size:.85rem">Ante una caída extrema de temperatura, el ave aumenta su consumo para generar calor. Magnitud de coeficientes alta.</p>
+      <div id="sys-stress" class="eq-box" style="overflow-x:auto;"></div>
       <div class="cond-box">
         <div><div class="cond-lbl">κ(A) — Nro. de Condición</div><div class="cond-num" id="cond-stress">—</div></div>
-        <div><div class="cond-lbl">Solución Exacta x* (LU)</div><div class="sol-row" id="sol-stress" style="margin-top:.3rem"></div></div>
+        <div style="flex:1"><div class="cond-lbl">Solución Exacta x* (LU)</div><div class="sol-row" id="sol-stress" style="margin-top:.3rem"></div></div>
       </div>
     </div>
 
@@ -436,13 +473,13 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
       <div id="editor-stress"></div>
       <div class="btn-group">
         <button class="btn" onclick="runAll('stress')">▶ Ejecutar Algoritmos</button>
-        <button class="btn btn-reset" onclick="resetScenario('stress')">↺ Restaurar</button>
+        <button class="btn btn-reset" onclick="resetScenario('stress')">↺ Restaurar a 3x3</button>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-title">🔷 Visualización 3D — Planos de Balance Nutricional</div>
+    <div class="card-title">🔷 Visualización 3D — Planos de Balance Nutricional (n=3)</div>
     <div id="plt3d-stress" class="plt plt-400"></div>
   </div>
 
@@ -466,19 +503,19 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
 
 <!-- ══════════════ CASO MAL COND. ══════════════ -->
 <div id="panel-illcond" class="panel">
-  <div class="badge b-red">⚠ Mal Condicionado — Dos Insectos de Perfil Casi Idéntico</div>
+  <div class="badge b-red">⚠ Mal Condicionado — Planos Casi Paralelos</div>
   <div class="danger">
-    <strong>Advertencia matemática:</strong> La matriz tiene κ(A) ≫ 1 y no es diagonalmente dominante. Los métodos de <strong>Jacobi y Gauss-Seidel divergen</strong>. SOR converge lentamente (Ostrowski-Reich: SPD + ω∈(0,2) garantiza convergencia). Solo <strong>LU y PCG</strong> dan solución confiable.
+    <strong>Advertencia matemática:</strong> La matriz tiene κ(A) ≫ 1 y no es diagonalmente dominante. Los métodos de <strong>Jacobi y Gauss-Seidel divergen</strong>. SOR converge lentamente. Solo <strong>LU y PCG</strong> dan solución confiable.
   </div>
   
   <div class="g2">
     <div class="card">
       <div class="card-title">📋 Sistema — Caso Mal Condicionado</div>
-      <p style="margin-bottom:.8rem;font-size:.85rem">Dos especies de larvas de lepidóptero con perfiles proteico/lipídico casi idénticos. El sistema tiene planos casi paralelos.</p>
-      <div id="sys-illcond" class="eq-box"></div>
+      <p style="margin-bottom:.8rem;font-size:.85rem">Especies de larvas con perfiles nutricionales casi idénticos. El sistema tiene planos casi paralelos amplificando el error.</p>
+      <div id="sys-illcond" class="eq-box" style="overflow-x:auto;"></div>
       <div class="cond-box">
         <div><div class="cond-lbl">κ(A) — Nro. de Condición</div><div class="cond-num" id="cond-illcond">—</div></div>
-        <div><div class="cond-lbl">Solución Exacta x* (LU)</div><div class="sol-row" id="sol-illcond" style="margin-top:.3rem"></div></div>
+        <div style="flex:1"><div class="cond-lbl">Solución Exacta x* (LU)</div><div class="sol-row" id="sol-illcond" style="margin-top:.3rem"></div></div>
       </div>
     </div>
 
@@ -487,13 +524,13 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
       <div id="editor-illcond"></div>
       <div class="btn-group">
         <button class="btn" onclick="runAll('illcond')">▶ Ejecutar Algoritmos</button>
-        <button class="btn btn-reset" onclick="resetScenario('illcond')">↺ Restaurar</button>
+        <button class="btn btn-reset" onclick="resetScenario('illcond')">↺ Restaurar a 3x3</button>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-title">🔷 Visualización 3D — Planos Casi Paralelos (Problema de Convergencia)</div>
+    <div class="card-title">🔷 Visualización 3D — Planos Casi Paralelos (Problema de Convergencia) (n=3)</div>
     <div id="plt3d-illcond" class="plt plt-400"></div>
   </div>
 
@@ -526,22 +563,26 @@ input[type=range]{flex:1;min-width:100px;accent-color:var(--amber);cursor:pointe
     <p style="margin-bottom:.8rem;font-size:.85rem">Residuo ‖b−Ax‖ en escala logarítmica. Los métodos divergentes se muestran solo hasta que explotan.</p>
     <div id="conv-cmp" class="plt plt-400"></div>
   </div>
-  <div class="card">
-    <div class="card-title">💡 Interpretación Biológica y Numérica</div>
-    <div class="g3">
-      <div class="info">
-        <strong>Caso Ideal (Reposo):</strong> La diversidad de fuentes alimenticias (semillas, insectos, frutos) crea un sistema bien condicionado. La dominancia diagonal refleja la especialización nutricional: cada fuente tiene un macronutriente principal. Todos los métodos convergen, siendo SOR con ω óptimo el más eficiente entre los iterativos.
-      </div>
-      <div class="warn">
-        <strong>Caso Estrés (Termorregulación):</strong> El intenso metabolismo para combatir el frío eleva los coeficientes a magnitudes de decenas. Esto no afecta el condicionamiento (la razón diagonal/off-diagonal se mantiene), pero sí incrementa la magnitud de los residuos iniciales. Los métodos convergen en un número similar de iteraciones, confirmando que la magnitud por sí sola no degrada la convergencia.
-      </div>
-      <div class="danger">
-        <strong>Caso Mal Condicionado (Insectos Similares):</strong> Dos especies casi idénticas hacen que la matriz A tenga dos filas casi linealmente dependientes. El número de condición κ≫1 indica que pequeños errores se amplifican enormemente. Jacobi/GS divergen. Solo LU (exacto) y PCG (aprovecha el precondicionador diagonal) son robustos. Biológicamente: el ave no puede discernir entre las dos fuentes nutritivamente.
-      </div>
+</div>
+</main>
+
+<!-- ════════ MODAL DE ITERACIONES ════════ -->
+<div id="iter-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Iteraciones</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <table class="iter-table">
+        <thead id="modal-thead">
+          <!-- Creado vía JS dinámicamente -->
+        </thead>
+        <tbody id="modal-tbody"></tbody>
+      </table>
     </div>
   </div>
 </div>
-</main>
 
 <script>
 // ═══════════════════════════════════════════════════════
@@ -552,6 +593,17 @@ function dot(u,v){return u.reduce((s,ui,i)=>s+ui*v[i],0)}
 function norm(v){return Math.sqrt(dot(v,v))}
 function res(A,b,x){const Ax=mv(A,x);return b.map((bi,i)=>bi-Ax[i])}
 function fmt(n,d=4){return n.toFixed ? n.toFixed(d) : n}
+
+// Nombres dinámicos para N > 3
+function getVarName(i){
+  const def = ['Semillas','Artrópodos','Frutos'];
+  return i<3 ? `x${i+1} ${def[i]}` : `x${i+1} Supl. ${i-2}`;
+}
+function getEqName(i){
+  const def = ['Balance Proteico','Balance Lipídico','Balance Carbohi.'];
+  return i<3 ? def[i] : `Micronutriente ${i-2}`;
+}
+const VAR_COLORS = ['var(--teal)','var(--amber)','var(--rose)','#a78bfa','#56d364','#f0a840'];
 
 // ═══════════════════════════════════════════════════════
 //  ALGORITMOS NUMÉRICOS
@@ -581,7 +633,7 @@ function luSolve(A,b){
     x[i]=y[i];for(let j=i+1;j<n;j++) x[i]-=U[i][j]*x[j];x[i]/=U[i][i];
   }
   const r0=norm(res(A,b,x));
-  return{x,iterations:1,converged:true,history:[r0],diverged:false};
+  return{x,iterations:1,converged:true,history:[r0],xHistory:[[...x]],diverged:false};
 }
 
 // Jacobi
@@ -589,6 +641,7 @@ function jacobi(A,b,tol=1e-6,maxIter=2000){
   const n=A.length;
   let x=Array(n).fill(0);
   const history=[norm(res(A,b,x))];
+  const xHistory=[[...x]];
   for(let it=0;it<maxIter;it++){
     const xn=Array(n).fill(0);
     for(let i=0;i<n;i++){
@@ -596,11 +649,13 @@ function jacobi(A,b,tol=1e-6,maxIter=2000){
       xn[i]=s/A[i][i];
     }
     x=xn;
-    const r=norm(res(A,b,x));history.push(r);
-    if(isNaN(r)||r>1e10) return{x,iterations:it+1,converged:false,diverged:true,history};
-    if(r<tol) return{x,iterations:it+1,converged:true,diverged:false,history};
+    const r=norm(res(A,b,x));
+    history.push(r);
+    xHistory.push([...x]);
+    if(isNaN(r)||r>1e10) return{x,iterations:it+1,converged:false,diverged:true,history,xHistory};
+    if(r<tol) return{x,iterations:it+1,converged:true,diverged:false,history,xHistory};
   }
-  return{x,iterations:maxIter,converged:false,diverged:false,history};
+  return{x,iterations:maxIter,converged:false,diverged:false,history,xHistory};
 }
 
 // Gauss-Seidel
@@ -608,16 +663,19 @@ function gaussSeidel(A,b,tol=1e-6,maxIter=2000){
   const n=A.length;
   let x=Array(n).fill(0);
   const history=[norm(res(A,b,x))];
+  const xHistory=[[...x]];
   for(let it=0;it<maxIter;it++){
     for(let i=0;i<n;i++){
       let s=b[i];for(let j=0;j<n;j++) if(j!==i) s-=A[i][j]*x[j];
       x[i]=s/A[i][i];
     }
-    const r=norm(res(A,b,x));history.push(r);
-    if(isNaN(r)||r>1e10) return{x,iterations:it+1,converged:false,diverged:true,history};
-    if(r<tol) return{x,iterations:it+1,converged:true,diverged:false,history};
+    const r=norm(res(A,b,x));
+    history.push(r);
+    xHistory.push([...x]);
+    if(isNaN(r)||r>1e10) return{x,iterations:it+1,converged:false,diverged:true,history,xHistory};
+    if(r<tol) return{x,iterations:it+1,converged:true,diverged:false,history,xHistory};
   }
-  return{x,iterations:maxIter,converged:false,diverged:false,history};
+  return{x,iterations:maxIter,converged:false,diverged:false,history,xHistory};
 }
 
 // SOR
@@ -625,48 +683,52 @@ function sor(A,b,omega=1.25,tol=1e-6,maxIter=2000){
   const n=A.length;
   let x=Array(n).fill(0);
   const history=[norm(res(A,b,x))];
+  const xHistory=[[...x]];
   for(let it=0;it<maxIter;it++){
     for(let i=0;i<n;i++){
       let s=b[i];for(let j=0;j<n;j++) if(j!==i) s-=A[i][j]*x[j];
       const xgs=s/A[i][i];
       x[i]=(1-omega)*x[i]+omega*xgs;
     }
-    const r=norm(res(A,b,x));history.push(r);
-    if(isNaN(r)||r>1e10) return{x,iterations:it+1,converged:false,diverged:true,history};
-    if(r<tol) return{x,iterations:it+1,converged:true,diverged:false,history};
+    const r=norm(res(A,b,x));
+    history.push(r);
+    xHistory.push([...x]);
+    if(isNaN(r)||r>1e10) return{x,iterations:it+1,converged:false,diverged:true,history,xHistory};
+    if(r<tol) return{x,iterations:it+1,converged:true,diverged:false,history,xHistory};
   }
-  return{x,iterations:maxIter,converged:false,diverged:false,history};
+  return{x,iterations:maxIter,converged:false,diverged:false,history,xHistory};
 }
 
-// Gradiente Conjugado Precondicionado (Suñagua 2020, Algoritmo 2)
-// Precondicionador: M = diag(A)^{-1}
+// Gradiente Conjugado Precondicionado
 function pcg(A,b,tol=1e-6,maxIter=2000){
   const n=A.length;
   const x=Array(n).fill(0);
   let r=[...res(A,b,x)];
-  // Resolver Mz=r con M=diag(A) → z[i]=r[i]/A[i][i]
   let z=r.map((ri,i)=>ri/A[i][i]);
   let p=[...z];
   let rz=dot(r,z);
   const history=[norm(r)];
+  const xHistory=[[...x]];
   for(let it=0;it<maxIter;it++){
     const Ap=mv(A,p);
     const pAp=dot(p,Ap);
     if(Math.abs(pAp)<1e-30) break;
     const alpha=rz/pAp;
     for(let i=0;i<n;i++){x[i]+=alpha*p[i];r[i]-=alpha*Ap[i];}
-    const rn=norm(r);history.push(rn);
-    if(rn<tol) return{x,iterations:it+1,converged:true,diverged:false,history};
+    const rn=norm(r);
+    history.push(rn);
+    xHistory.push([...x]);
+    if(rn<tol) return{x,iterations:it+1,converged:true,diverged:false,history,xHistory};
     z=r.map((ri,i)=>ri/A[i][i]);
     const rzN=dot(r,z);
     const beta=rzN/rz;
     for(let i=0;i<n;i++) p[i]=z[i]+beta*p[i];
     rz=rzN;
   }
-  return{x,iterations:maxIter,converged:false,diverged:false,history};
+  return{x,iterations:maxIter,converged:false,diverged:false,history,xHistory};
 }
 
-// Estimación del número de condición (iteración de potencias + inversa)
+// Estimación del número de condición
 function condNumber(A){
   const n=A.length;
   function powerIter(M,iters=150){
@@ -679,9 +741,7 @@ function condNumber(A){
     }
     return lam;
   }
-  // λ_max via direct power iteration
   const lamMax=powerIter(A);
-  // λ_min via inverse power iteration (using LU for each step)
   let v=Array(n).fill(1/Math.sqrt(n));
   let lamMinInv=0;
   for(let k=0;k<150;k++){
@@ -695,52 +755,94 @@ function condNumber(A){
 }
 
 // ═══════════════════════════════════════════════════════
-//  DEFINICIÓN DE ESCENARIOS
+//  DEFINICIÓN DE ESCENARIOS Y ESTADO GLOBAL
 // ═══════════════════════════════════════════════════════
 const DEF={
   ideal:{
     A:[[8,1,1],[1,8,1],[1,1,8]],
     xTrue:[2,3,1],
-    varNames:['x₁ Semillas','x₂ Artrópodos','x₃ Frutos'],
-    varBio:['(g/día)','(g/día)','(g/día)'],
-    eqNames:['Balance Proteico','Balance Lipídico','Balance Carbohi.'],
     omegaDefault:1.25,
-    range:[-1,6],
-    color:'#56d364'
+    range:[-1,6]
   },
   stress:{
     A:[[80,8,5],[8,70,6],[5,6,60]],
     xTrue:[4,7,3],
-    varNames:['x₁ Semillas','x₂ Artrópodos','x₃ Frutos'],
-    varBio:['(g/día)','(g/día)','(g/día)'],
-    eqNames:['Balance Proteico','Balance Lipídico','Balance Carbohi.'],
     omegaDefault:1.25,
-    range:[-1,12],
-    color:'#f0a840'
+    range:[-1,12]
   },
   illcond:{
     A:[[4,3.998,0.5],[3.998,4,0.5],[0.5,0.5,5]],
     xTrue:[1,1,1],
-    varNames:['x₁ Larva sp.A','x₂ Larva sp.B','x₃ Frutos'],
-    varBio:['(g/día)','(g/día)','(g/día)'],
-    eqNames:['Balance Proteico','Balance Lipídico','Balance Carbohi.'],
     omegaDefault:1.5,
-    range:[-0.5,3],
-    color:'#f07070'
+    range:[-0.5,3]
   }
 };
 
-// Estado actual de cada escenario (matrices editables y vector b editable)
 const STATE={};
 ['ideal','stress','illcond'].forEach(k=>{
   STATE[k]={
     A:DEF[k].A.map(r=>[...r]),
+    xTrue: [...DEF[k].xTrue],
     b:mv(DEF[k].A, DEF[k].xTrue)
   };
 });
 
-function getB(k){
-  return STATE[k].b;
+function getB(k){ return STATE[k].b; }
+
+// ═══════════════════════════════════════════════════════
+//  REDIMENSIONAMIENTO DINÁMICO (n)
+// ═══════════════════════════════════════════════════════
+function resizeMatrix(k, newN){
+  newN = parseInt(newN);
+  const oldN = STATE[k].A.length;
+  if(newN === oldN) return;
+
+  let newA = Array.from({length:newN}, ()=>Array(newN).fill(0));
+  let newXTrue = Array(newN).fill(1);
+  let newB = Array(newN).fill(0);
+
+  // Expansión/Reducción inteligente de coeficientes
+  for(let i=0; i<newN; i++) {
+    for(let j=0; j<newN; j++) {
+      if(i<oldN && j<oldN) {
+         newA[i][j] = STATE[k].A[i][j];
+      } else {
+         if(i===j) {
+            // Dominancia diagonal adaptada al escenario
+            if(k==='ideal') newA[i][j] = 8;
+            else if(k==='stress') newA[i][j] = 70;
+            else newA[i][j] = 5;
+         } else {
+            // Pequeña influencia off-diagonal
+            if(k==='ideal') newA[i][j] = 1;
+            else if(k==='stress') newA[i][j] = 5;
+            else newA[i][j] = 0.5; 
+         }
+      }
+    }
+    // Definimos xExacta para que SIEMPRE exista una solución perfecta inicial al expandir
+    if(i<oldN) {
+      newXTrue[i] = STATE[k].xTrue[i];
+    } else {
+      newXTrue[i] = 1 + (i%3);
+    }
+  }
+
+  // Recalculamos B para mantener coherencia matemática
+  for(let i=0; i<newN; i++) {
+    let sum = 0;
+    for(let j=0; j<newN; j++) sum += newA[i][j] * newXTrue[j];
+    newB[i] = sum;
+  }
+
+  STATE[k].A = newA;
+  STATE[k].xTrue = newXTrue;
+  STATE[k].b = newB;
+
+  buildEditor(k);
+  renderEqBox(k);
+  renderCond(k);
+  runAll(k);
 }
 
 // ═══════════════════════════════════════════════════════
@@ -748,13 +850,17 @@ function getB(k){
 // ═══════════════════════════════════════════════════════
 
 function renderEqBox(k){
-  const A=STATE[k].A,b=getB(k),def=DEF[k];
+  const A=STATE[k].A, b=getB(k);
+  const n=A.length;
   let html='';
-  for(let i=0;i<3;i++){
-    const vars=def.varNames.map((v,j)=>`<span class="c-a">${fmt(A[i][j],3)}</span>·<span class="c-x">x${j+1}</span>`);
+  for(let i=0; i<n; i++){
+    let varsHtml = [];
+    for(let j=0; j<n; j++) {
+       varsHtml.push(`<span class="c-a">${fmt(A[i][j],3)}</span>·<span class="c-x" style="color:${VAR_COLORS[j%6]}">x${j+1}</span>`);
+    }
     html+=`<div class="eq-row">
-      <span style="color:var(--dim);font-size:.75rem;min-width:110px">${def.eqNames[i]}</span>
-      ${vars[0]} <span class="c-sign">+</span> ${vars[1]} <span class="c-sign">+</span> ${vars[2]}
+      <span style="color:var(--dim);font-size:.75rem;min-width:110px">${getEqName(i)}</span>
+      ${varsHtml.join(' <span class="c-sign">+</span> ')}
       <span class="c-eq"> = </span><span class="c-b">${fmt(b[i],3)}</span>
     </div>`;
   }
@@ -762,19 +868,19 @@ function renderEqBox(k){
 }
 
 function renderSolRow(k){
-  const def=DEF[k];
+  const n = STATE[k].A.length;
   const rLU = RESULTS[k]?.rLU;
   
-  // Si editamos A o B, calculamos el nuevo x exacto con LU (si no diverge)
-  let xT = rLU && rLU.converged ? rLU.x : ['-','-','-'];
-  if (xT[0] !== '-' && isNaN(xT[0])) xT = ['-','-','-'];
+  // Si editamos A o B, extraemos el nuevo x exacto de LU
+  let xT = rLU && rLU.converged ? rLU.x : Array(n).fill('-');
+  if (xT[0] !== '-' && isNaN(xT[0])) xT = Array(n).fill('-');
 
   let html='';
-  for(let i=0;i<3;i++){
+  for(let i=0; i<n; i++){
     html+=`<div class="sol-item">
-      <span class="sol-lbl">${def.varNames[i]}</span>
+      <span class="sol-lbl" style="color:${VAR_COLORS[i%6]}">${getVarName(i)}</span>
       <span class="sol-val">${typeof xT[i] === 'number' ? fmt(xT[i],4) : xT[i]}</span>
-      <span class="sol-bio">${def.varBio[i]}</span>
+      <span class="sol-bio">(g/día)</span>
     </div>`;
   }
   document.getElementById('sol-'+k).innerHTML=html;
@@ -793,28 +899,38 @@ function renderCond(k){
 
 function buildEditor(k){
   const A=STATE[k].A, b=getB(k);
-  let html=`<div style="font-size:.78rem;color:var(--dim);margin-bottom:1.5rem;text-align:center;">
+  const n=A.length;
+  
+  let html=`
+  <div style="display:flex; justify-content:center; align-items:center; gap:0.8rem; margin-bottom:1rem;">
+    <label style="color:var(--dim);font-size:0.85rem;">Dimensión del Sistema (n):</label>
+    <select class="size-select" onchange="resizeMatrix('${k}', this.value)">
+      <option value="3" ${n===3?'selected':''}>3 × 3</option>
+      <option value="4" ${n===4?'selected':''}>4 × 4</option>
+      <option value="5" ${n===5?'selected':''}>5 × 5</option>
+      <option value="6" ${n===6?'selected':''}>6 × 6</option>
+    </select>
+  </div>
+  <div style="font-size:.78rem;color:var(--dim);margin-bottom:1.5rem;text-align:center;">
     Edita la matriz de coeficientes <strong style="color:var(--text)">A</strong> y el vector de resultados <strong style="color:var(--text)">b</strong>.
   </div>
   <div class="matrix-editor-container">
 
     <!-- MATRIZ A -->
     <div class="matrix-block">
-      <div class="matrix-headers">
-        <div style="color:var(--teal)">x₁</div>
-        <div style="color:var(--amber)">x₂</div>
-        <div style="color:var(--rose)">x₃</div>
+      <div class="matrix-headers" style="grid-template-columns: repeat(${n}, 55px);">`;
+      for(let j=0; j<n; j++) html += `<div style="color:${VAR_COLORS[j%6]}">x${j+1}</div>`;
+  html += `
       </div>
       <div class="matrix-body-wrapper">
-        <div class="matrix-row-labels">
-          <div class="matrix-row-lbl">Prot</div>
-          <div class="matrix-row-lbl">Líp</div>
-          <div class="matrix-row-lbl">Carb</div>
+        <div class="matrix-row-labels">`;
+          for(let i=0; i<n; i++) html += `<div class="matrix-row-lbl">${i===0?'Prot':i===1?'Líp':i===2?'Carb':`M${i-2}`}</div>`;
+  html += `
         </div>
         <div class="matrix-bracket">`;
-  for(let i=0;i<3;i++){
-    html+=`<div class="matrix-row">
-      ${[0,1,2].map(j=>`<input class="mi mi-c${j}" id="a${k}${i}${j}" type="number" step="0.001" value="${A[i][j]}"
+  for(let i=0;i<n;i++){
+    html+=`<div class="matrix-row" style="grid-template-columns: repeat(${n}, 55px);">
+      ${Array.from({length:n}).map((_,j)=>`<input class="mi mi-c${j%6}" id="a${k}${i}${j}" type="number" step="0.001" value="${A[i][j]}"
         onchange="updateMatrix('${k}',${i},${j},this.value)">`).join('')}
     </div>`;
   }
@@ -826,10 +942,9 @@ function buildEditor(k){
     <div class="matrix-block">
       <div class="matrix-headers" style="visibility:hidden">x</div>
       <div class="matrix-body-wrapper">
-        <div class="matrix-bracket vars-bracket">
-          <div class="vars-item" style="color:var(--teal)">x₁</div>
-          <div class="vars-item" style="color:var(--amber)">x₂</div>
-          <div class="vars-item" style="color:var(--rose)">x₃</div>
+        <div class="matrix-bracket vars-bracket">`;
+          for(let j=0; j<n; j++) html += `<div class="vars-item" style="color:${VAR_COLORS[j%6]}">x${j+1}</div>`;
+  html += `
         </div>
       </div>
     </div>
@@ -847,8 +962,8 @@ function buildEditor(k){
       <div class="matrix-headers-b">b</div>
       <div class="matrix-body-wrapper">
         <div class="matrix-bracket b-bracket">`;
-  for(let i=0;i<3;i++){
-    html+=`<div class="matrix-row">
+  for(let i=0;i<n;i++){
+    html+=`<div class="matrix-row" style="grid-template-columns: 60px;">
       <input class="mi mi-b" id="b${k}${i}" type="number" step="0.001" value="${fmt(b[i],3)}" 
         onchange="updateVectorB('${k}',${i},this.value)">
     </div>`;
@@ -876,7 +991,13 @@ function updateVectorB(k,i,val){
 
 function resetScenario(k){
   STATE[k].A=DEF[k].A.map(r=>[...r]);
+  STATE[k].xTrue=[...DEF[k].xTrue];
   STATE[k].b=mv(DEF[k].A, DEF[k].xTrue);
+  
+  // Actualizar el selector visualmente si se invoca el reset a 3x3
+  const selectEl = document.querySelector(`#panel-${k} .size-select`);
+  if(selectEl) selectEl.value = "3";
+
   buildEditor(k);
   renderEqBox(k);
   renderCond(k);
@@ -901,7 +1022,12 @@ function runAll(k){
 
   RESULTS[k]={rLU,rJac,rGS,rSOR,rPCG,omega};
 
-  renderSolRow(k); // Actualiza la solución exacta mostrada
+  // Autoguardar la nueva solución exacta
+  if(rLU.converged && !rLU.x.some(isNaN)) {
+    STATE[k].xTrue = [...rLU.x];
+  }
+
+  renderSolRow(k); // Actualiza la solución exacta
   renderResultTable(k);
   plotConvergence(k);
   plot3D(k);
@@ -920,26 +1046,87 @@ function renderResultTable(k){
   function errStr(r){return norm(res(A,b,r.x)).toExponential(2)}
 
   const rows=[
-    ['LU (Fact. LU)',`<span class="m-dot" style="background:var(--lu)"></span>`,rLU],
-    ['Jacobi',`<span class="m-dot" style="background:var(--jac)"></span>`,rJac],
-    ['Gauss-Seidel',`<span class="m-dot" style="background:var(--gs)"></span>`,rGS],
-    [`SOR (ω=${omega.toFixed(2)})`,`<span class="m-dot" style="background:var(--sor)"></span>`,rSOR],
-    ['Grad. Conj. Prec.',`<span class="m-dot" style="background:var(--pcg)"></span>`,rPCG],
+    ['LU (Fact. LU)',`<span class="m-dot" style="background:var(--lu)"></span>`,rLU, 'rLU'],
+    ['Jacobi',`<span class="m-dot" style="background:var(--jac)"></span>`,rJac, 'rJac'],
+    ['Gauss-Seidel',`<span class="m-dot" style="background:var(--gs)"></span>`,rGS, 'rGS'],
+    [`SOR (ω=${omega.toFixed(2)})`,`<span class="m-dot" style="background:var(--sor)"></span>`,rSOR, 'rSOR'],
+    ['Grad. Conj. Prec.',`<span class="m-dot" style="background:var(--pcg)"></span>`,rPCG, 'rPCG'],
   ];
   let html=`<div class="table-responsive"><table class="rtable">
     <thead><tr>
-      <th>Método</th><th>Iteraciones</th><th>‖Residuo‖</th><th>Estado</th>
+      <th>Método</th><th>Iteraciones</th><th>‖Residuo‖</th><th>Estado</th><th style="text-align:center">Detalles</th>
     </tr></thead><tbody>`;
-  for(const [nm,dot,r] of rows){
+  for(const [nm,dot,r,mKey] of rows){
+    const btn = mKey === 'rLU' ? `<span style="color:var(--dim);font-size:0.7rem;">Directo</span>` : 
+      `<button class="btn-sm" onclick="showIterations('${k}','${mKey}','${nm.split(' ')[0]}')">Ver</button>`;
+      
     html+=`<tr>
       <td>${dot}${nm}</td>
       <td>${r.iterations}</td>
       <td>${errStr(r)}</td>
       <td>${statusTag(r)}</td>
+      <td style="text-align:center">${btn}</td>
     </tr>`;
   }
   html+=`</tbody></table></div>`;
   document.getElementById('res-'+k).innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════════════
+//  MODAL DE ITERACIONES
+// ═══════════════════════════════════════════════════════
+
+function showIterations(scenario, methodKey, methodName) {
+  const r = RESULTS[scenario][methodKey];
+  document.getElementById('modal-title').innerText = `Iteraciones: ${methodName}`;
+  
+  const n = r.xHistory[0].length;
+  
+  // Headers dinámicos para N variables
+  let thead = `<tr><th>k</th>`;
+  for(let j=0; j<n; j++) thead += `<th style="color:${VAR_COLORS[j%6]}">x${j+1}</th>`;
+  thead += `<th>‖Residuo‖</th></tr>`;
+  document.getElementById('modal-thead').innerHTML = thead;
+
+  let tbody = '';
+  const total = r.xHistory.length;
+  const maxRows = 200; 
+  
+  for (let i = 0; i < total; i++) {
+    if (total > maxRows && i > 100 && i < total - 50) {
+      if (i === 101) {
+        tbody += `<tr><td colspan="${n+2}" style="text-align:center; color:var(--dim); font-style:italic;">... ${total - 150} iteraciones omitidas ...</td></tr>`;
+      }
+      continue;
+    }
+    
+    const xi = r.xHistory[i];
+    const resNorm = r.history[i];
+    
+    let tdVars = '';
+    for(let j=0; j<n; j++){
+      tdVars += `<td>${formatIterNum(xi[j])}</td>`;
+    }
+
+    tbody += `<tr>
+      <td style="color:var(--dim)">${i}</td>
+      ${tdVars}
+      <td style="font-weight:500; color:${r.diverged ? 'var(--rose)' : 'var(--text)'}">${resNorm.toExponential(3)}</td>
+    </tr>`;
+  }
+  
+  document.getElementById('modal-tbody').innerHTML = tbody;
+  document.getElementById('iter-modal').classList.add('active');
+}
+
+function formatIterNum(n) {
+  if (typeof n !== 'number' || isNaN(n)) return '-';
+  if (Math.abs(n) > 1e5 || (Math.abs(n) < 1e-4 && n !== 0)) return n.toExponential(4);
+  return n.toFixed(5);
+}
+
+function closeModal() {
+  document.getElementById('iter-modal').classList.remove('active');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -982,6 +1169,28 @@ function makePlane(a,b,rng,steps=22){
 
 function plot3D(k){
   const A=STATE[k].A;const b=getB(k);const def=DEF[k];
+  const n = A.length;
+  const container = document.getElementById('plt3d-'+k);
+  
+  // Condicional de Renderizado 3D (Solo para n=3)
+  if(n !== 3) {
+    try { Plotly.purge(container); } catch(e){} // Limpiar memoria de WebGL de plotly
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:2rem;color:var(--dim);border:1px dashed rgba(122,142,168,0.2);border-radius:8px;background:rgba(0,0,0,0.2);">
+        <span style="font-size:2.5rem;margin-bottom:1rem;opacity:0.6;">📉</span>
+        <h3 style="color:var(--amber);margin-bottom:0.5rem;font-family:'Playfair Display',serif;">Visualización 3D Deshabilitada</h3>
+        <p style="font-size:0.85rem;max-width:80%;">La gráfica interactiva de planos en el espacio solo está disponible para sistemas de <strong>n = 3</strong> variables.<br><br>Actualmente el sistema está configurado en <strong>n = ${n}</strong>.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Si el contenedor tiene el mensaje de advertencia (HTML custom), lo vaciamos
+  // para que Plotly pueda volver a instanciar el canvas desde cero sin romperse.
+  if (container.innerHTML.includes('Visualización 3D Deshabilitada')) {
+    container.innerHTML = '';
+  }
+
   const rng=def.range;
   const planes=A.map((row,i)=>makePlane(row,b[i],rng));
   const colors=['rgba(240,168,64,.55)','rgba(78,205,196,.55)','rgba(240,112,112,.55)'];
@@ -1012,9 +1221,9 @@ function plot3D(k){
     paper_bgcolor:'rgba(0,0,0,0)',
     scene:{
       bgcolor:'rgba(20,26,34,.8)',
-      xaxis:{title:def.varNames[0].split(' ')[1],gridcolor:'#252e3e',zerolinecolor:'#252e3e',color:'#7a8ea8'},
-      yaxis:{title:def.varNames[1].split(' ')[1],gridcolor:'#252e3e',zerolinecolor:'#252e3e',color:'#7a8ea8'},
-      zaxis:{title:def.varNames[2].split(' ')[1],gridcolor:'#252e3e',zerolinecolor:'#252e3e',color:'#7a8ea8'},
+      xaxis:{title:'Semillas',gridcolor:'#252e3e',zerolinecolor:'#252e3e',color:'#7a8ea8'},
+      yaxis:{title:'Artrópodos',gridcolor:'#252e3e',zerolinecolor:'#252e3e',color:'#7a8ea8'},
+      zaxis:{title:'Frutos',gridcolor:'#252e3e',zerolinecolor:'#252e3e',color:'#7a8ea8'},
       camera:{eye:{x:1.4,y:1.4,z:.9}}
     },
     font:{color:'#7a8ea8',family:'Fira Code',size:11},
